@@ -88,11 +88,43 @@
     @media(max-width:620px){.wrap{width:min(100% - 32px,var(--max))}.navlinks{display:none;position:absolute;top:71px;left:0;right:0;padding:18px 22px 22px;background:#0d1427;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:15px}.navlinks.open{display:flex}.menu-btn{display:block}h1{letter-spacing:-2.2px}.hero{min-height:0}.hero-copy{font-size:15px}.skills-grid{grid-template-columns:1fr}section{padding:58px 0}.fc-one{right:-3px}.fc-two{left:-3px}.panel{padding:22px}.contact-box{padding:25px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
   </style>
+
+  <style>
+    /* Interactive portfolio enhancements */
+    #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#9a8cff,#70e1e8);z-index:30}
+    .theme-toggle{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 11px;cursor:pointer}
+    .filter-row{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
+    .filter-btn{border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--muted);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:12px}
+    .filter-btn.active,.filter-btn:hover{color:#09111f;background:var(--cyan);border-color:var(--cyan)}
+    .skill-card{transition:transform .22s,border-color .22s,opacity .22s}
+    .skill-card:hover{transform:translateY(-5px);border-color:rgba(112,225,232,.5)}
+    .project-art{cursor:pointer}
+    .project-art:focus-visible,.btn:focus-visible,.filter-btn:focus-visible,.theme-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+    .detail-btn{margin-top:12px;background:transparent;border:0;color:var(--cyan);font-weight:700;cursor:pointer;padding:5px 0}
+    dialog{width:min(560px,calc(100% - 32px));border:1px solid var(--line);border-radius:20px;padding:28px;background:#111a30;color:var(--ink);box-shadow:0 25px 90px #0009}
+    dialog::backdrop{background:#030713bb;backdrop-filter:blur(5px)}
+    dialog p,dialog li{color:var(--muted)}
+    .dialog-close{float:right;background:transparent;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:7px 11px;cursor:pointer}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#17233d;border:1px solid var(--line);color:var(--ink);padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:40}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    body.light{--bg:#f4f6ff;--panel:#fff;--panel2:#fff;--ink:#18213a;--muted:#56627b;--line:rgba(30,45,80,.15);background:linear-gradient(135deg,#eef1ff,#e4f8fa 55%,#fff0f7);color:var(--ink)}
+    body.light .nav-shell{background:rgba(247,249,255,.88)}
+    body.light .panel,body.light .skill-card{background:rgba(255,255,255,.85)}
+    body.light .float-card{background:#fff}
+    body.light .tag{color:#33405b}
+    body.light .navlinks{color:#56627b}
+    body.light .navlinks.open{background:#f7f9ff}
+    body.light dialog{background:#fff}
+    @media(prefers-reduced-motion:reduce){.skill-card{transition:none}}
+  </style>
+
 </head>
 <body>
+  <div id="progress" aria-hidden="true"></div>
   <div class="nav-shell">
     <nav class="wrap">
       <a class="brand" href="#home">MONISHA<span>.</span></a>
+      <button class="theme-toggle" id="themeBtn" type="button" aria-label="Switch color theme">☼</button>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">Menu</button>
       <div class="navlinks" id="navlinks">
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Let's connect ↗</a>
@@ -141,10 +173,11 @@
     <section id="skills">
       <div class="wrap reveal">
         <div class="section-head"><div class="eyebrow">What I'm learning</div><h2>Skills & interests.</h2><p class="section-intro">A growing toolkit across web development and digital safety.</p></div>
+        <div class="filter-row" role="group" aria-label="Filter skill categories"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="web">Web</button><button class="filter-btn" data-filter="emerging">Emerging tech</button><button class="filter-btn" data-filter="safety">Cyber safety</button></div>
         <div class="skills-grid">
-          <article class="skill-card"><div class="icon">⌘</div><h3>Web development</h3><p>Core technologies for structuring, styling, and adding interaction to websites.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
-          <article class="skill-card"><div class="icon">✧</div><h3>Emerging technology</h3><p>Exploring how intelligent tools can support useful digital experiences.</p><div class="tags"><span class="tag">AI integration</span><span class="tag">Web technologies</span></div></article>
-          <article class="skill-card"><div class="icon">◇</div><h3>Cyber safety</h3><p>Interested in awareness, online threat recognition, and responsible digital habits.</p><div class="tags"><span class="tag">Cyber awareness</span><span class="tag">Digital protection</span></div></article>
+          <article class="skill-card" data-category="web"><div class="icon">⌘</div><h3>Web development</h3><p>Core technologies for structuring, styling, and adding interaction to websites.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
+          <article class="skill-card" data-category="emerging"><div class="icon">✧</div><h3>Emerging technology</h3><p>Exploring how intelligent tools can support useful digital experiences.</p><div class="tags"><span class="tag">AI integration</span><span class="tag">Web technologies</span></div></article>
+          <article class="skill-card" data-category="safety"><div class="icon">◇</div><h3>Cyber safety</h3><p>Interested in awareness, online threat recognition, and responsible digital habits.</p><div class="tags"><span class="tag">Cyber awareness</span><span class="tag">Digital protection</span></div></article>
         </div>
       </div>
     </section>
@@ -153,7 +186,7 @@
       <div class="wrap reveal">
         <div class="section-head"><div class="eyebrow">Selected work</div><h2>Project spotlight.</h2><p class="section-intro">An academic project concept focused on making online safety easier to understand.</p></div>
         <article class="project panel">
-          <div class="project-art"><div class="shield">A</div></div>
+          <div class="project-art" id="projectOpen" role="button" tabindex="0" aria-label="Open ALPHA SAFE project details"><div class="shield">A</div></div>
           <div class="project-copy">
             <span class="project-status">Academic / community project</span>
             <h3>ALPHA SAFE</h3>
@@ -164,7 +197,7 @@
               <li>Explores AI integration for intelligent analysis and cybersecurity assistance.</li>
               <li>Emphasizes recognizing suspicious links, scams, and risky online activity.</li>
             </ul>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Cybersecurity awareness</span></div>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Cybersecurity awareness</span></div><button class="detail-btn" id="detailsBtn" type="button">View project details ↗</button>
           </div>
         </article>
       </div>
@@ -191,6 +224,17 @@
     </section>
   </main>
 
+
+  <dialog id="projectDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close" id="dialogClose" type="button">Close ✕</button>
+    <div class="eyebrow">Project details</div>
+    <h2 id="dialogTitle">ALPHA SAFE</h2>
+    <p>A cybersecurity awareness platform concept. The goal is to help people understand common online risks and make safer choices online.</p>
+    <h3>Core focus</h3>
+    <ul><li>Awareness of scams, suspicious links, and online threats.</li><li>Simple learning resources for students and everyday users.</li><li>Exploration of web technologies and potential AI-assisted guidance.</li></ul>
+    <p><strong>Technologies explored:</strong> HTML, CSS, JavaScript, and AI integration concepts.</p>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer><div class="wrap"><span>© <span id="year"></span> Monisha R Shetty</span><span>Designed with curiosity and care.</span></div></footer>
   <script>
     const menuBtn=document.getElementById('menuBtn');
@@ -198,8 +242,55 @@
     menuBtn.addEventListener('click',()=>{const open=navlinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
     navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
     document.getElementById('year').textContent=new Date().getFullYear();
+
+    // Reveal sections as they enter the viewport.
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Skill category filter.
+    document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.skill-card').forEach(card=>{card.hidden=btn.dataset.filter!=='all'&&card.dataset.category!==btn.dataset.filter;});
+    }));
+
+    // Remember the selected color theme on this device.
+    const themeBtn=document.getElementById('themeBtn');
+    if(localStorage.getItem('portfolio-theme')==='light')document.body.classList.add('light');
+    themeBtn.textContent=document.body.classList.contains('light')?'☾':'☼';
+    themeBtn.addEventListener('click',()=>{
+      document.body.classList.toggle('light');
+      const light=document.body.classList.contains('light');
+      localStorage.setItem('portfolio-theme',light?'light':'dark');
+      themeBtn.textContent=light?'☾':'☼';
+      showToast(light?'Light theme enabled':'Dark theme enabled');
+    });
+
+    // Project details dialog.
+    const dialog=document.getElementById('projectDialog');
+    const openDialog=()=>dialog.showModal();
+    document.getElementById('detailsBtn').addEventListener('click',openDialog);
+    const projectOpen=document.getElementById('projectOpen');
+    projectOpen.addEventListener('click',openDialog);
+    projectOpen.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDialog();}});
+    document.getElementById('dialogClose').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+
+    // Reading progress indicator.
+    const progress=document.getElementById('progress');
+    function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?(scrollY/max)*100:0)+'%';}
+    addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+
+    // Back-to-top shortcut appears after scrolling.
+    const topBtn=document.createElement('button');
+    topBtn.type='button';topBtn.textContent='↑';topBtn.setAttribute('aria-label','Back to top');
+    topBtn.style.cssText='position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#17233d;color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s;z-index:20';
+    document.body.appendChild(topBtn);
+    addEventListener('scroll',()=>{const show=scrollY>450;topBtn.style.opacity=show?'1':'0';topBtn.style.pointerEvents=show?'auto':'none';},{passive:true});
+    topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+    let toastTimer;
+    function showToast(message){const toast=document.getElementById('toast');toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1800);}
   </script>
 </body>
 </html>
